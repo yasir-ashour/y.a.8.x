@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="موزع عاشور">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16233B"/>
+      <stop offset="100%" stop-color="#090F1D"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6DC83"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A6821F"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="url(#gold)" stroke-opacity="0.32" stroke-width="6"/>
+  <path d="M256 96L392 174v164L256 416 120 338V174L256 96z" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M256 154l76 146h-42l-16-34h-36l-16 34h-42l76-146zm0 62l-11 26h22l-11-26z" fill="url(#gold)"/>
+  <circle cx="256" cy="340" r="14" fill="url(#gold)"/>
+</svg>
