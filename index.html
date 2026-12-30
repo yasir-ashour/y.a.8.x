@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="موزع عاشور" />
+  <title>موزع عاشور — نظام إدارة التوزيع والمبيعات</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="brand-wrap" id="brandHomeBtn" style="cursor:pointer">
+      <img src="./icon.svg" alt="شعار موزع عاشور" class="brand-logo" />
+      <div class="brand-titles">
+        <div class="brand-name" id="topBusinessName">موزع عاشور</div>
+        <div class="brand-sub" id="topSubTitle">لوحة التوزيع السريعة</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="sync-pill offline" id="syncPillBtn" title="حالة المزامنة">
+        <span class="sync-dot"></span>
+        <span id="syncPillText">محلي</span>
+      </button>
+      <button class="icon-btn" id="lockBtn" title="قفل التطبيق" aria-label="قفل التطبيق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- منطقة العرض الرئيسية -->
+  <main class="app-main" id="appRoot"></main>
+
+  <!-- شريط سلة الكاشير العائم -->
+  <div id="stickyCartBar" class="sticky-cart-bar hidden"></div>
+
+  <!-- شريط التنقل السفلي السريع -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-item active" data-nav="home">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" data-nav="pos">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+      <span>الكاشير</span>
+    </button>
+    <button class="nav-item" data-nav="sales">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <span>المبيعات</span>
+    </button>
+    <button class="nav-item" data-nav="customers">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>الزبائن</span>
+    </button>
+    <button class="nav-item" data-nav="inventory">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      <span>المخزون</span>
+    </button>
+  </nav>
+
+  <!-- حاوية الإشعارات -->
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <!-- حاوية النوافذ السفلية -->
+  <div id="modalRoot"></div>
+
+  <!-- شاشة قفل PIN -->
+  <div id="pinOverlay" class="pin-overlay hidden"></div>
+
+  <!-- Firebase SDK (اختياري — يُستخدم فقط عند تفعيل الربط السحابي في الإعدادات) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+
+  <!-- طبقات التطبيق -->
+  <script src="./db.js" defer></script>
+  <script src="./wa-engine.js" defer></script>
+  <script src="./firebase-sync.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
